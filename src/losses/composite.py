@@ -66,7 +66,7 @@ class SSIMLoss(nn.Module):
 
 
 class DeltaELoss(nn.Module):
-    """CIE Delta E (2000) Color Difference Loss"""
+    """Differentiable CIE76 Delta E (Euclidean distance in CIELAB color space)"""
     
     def __init__(self):
         super().__init__()

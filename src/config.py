@@ -34,12 +34,13 @@ class BaseConfig:
     NUM_WORKERS = 2
     PIN_MEMORY = True
     
-    # --- Model Architecture (3-Level Restormer) ---
+    # --- Model Architecture (Asymmetric 3-Level Restormer) ---
+    # Level 2 decoder uses upsampling + skip connection without extra Transformer blocks to fit 8GB VRAM
     DIM = 48
     ENC_BLOCKS = [4, 4, 6]
     MID_BLOCKS = 4
-    DEC_BLOCKS = [4, 4]
-    HEADS = [1, 2, 4, 8]
+    DEC_BLOCKS = [4]
+    HEADS = [1, 2, 4]
     
     # --- ISP Specific ---
     BLACK_LEVEL = 64.0

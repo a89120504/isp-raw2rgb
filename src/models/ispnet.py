@@ -17,10 +17,10 @@ class ISPNet(nn.Module):
     
     Args:
         dim: Base channel dimension (default: 48)
-        enc_blocks: Number of transformer blocks in each encoder level
-        mid_blocks: Number of transformer blocks in bottleneck
-        dec_blocks: Number of transformer blocks in each decoder level
-        heads: Number of attention heads at each level
+        enc_blocks: Number of transformer blocks in each encoder level [L1, L2, L3]
+        mid_blocks: Number of transformer blocks in bottleneck (L3)
+        dec_blocks: Number of transformer blocks in L1 decoder (uses dec_blocks[0])
+        heads: Number of attention heads at each level [L1, L2, L3]
     """
     
     def __init__(
@@ -28,8 +28,8 @@ class ISPNet(nn.Module):
         dim: int = 48,
         enc_blocks: List[int] = [4, 4, 6],
         mid_blocks: int = 4,
-        dec_blocks: List[int] = [4, 4],
-        heads: List[int] = [1, 2, 4, 8]
+        dec_blocks: List[int] = [4],
+        heads: List[int] = [1, 2, 4]
     ):
         super().__init__()
         
